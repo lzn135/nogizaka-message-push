@@ -1,0 +1,1 @@
+const l=[{id:"home",label:"首页"},{id:"messages",label:"消息"},{id:"blogs",label:"博客"},{id:"gallery",label:"相册"},{id:"letters",label:"信件"}];function r(e){var a;return((a=l.find(i=>i.id===e))==null?void 0:a.id)??"home"}function c(e){return e==="home"?"/v2/archive":`/v2/archive?section=${e}`}export{r as a,c as b,l as c};

@@ -95,6 +95,13 @@ onBeforeUnmount(() => {
                 归档站
               </RouterLink>
               <RouterLink
+                to="/report"
+                class="inline-flex items-center min-h-[36px] md:min-h-0 pb-1 transition"
+                :class="route.path.startsWith('/report') ? 'border-b border-[var(--skin-text)] font-medium' : 'text-[var(--skin-muted)]'"
+              >
+                数据报表
+              </RouterLink>
+              <RouterLink
                 v-if="authStore.isAdmin"
                 to="/admin"
                 class="inline-flex items-center min-h-[36px] md:min-h-0 pb-1 transition"
@@ -130,6 +137,7 @@ onBeforeUnmount(() => {
             归档首页
           </a>
           <RouterLink v-else to="/archive" class="hover:text-[var(--skin-text)]" @click="onArchiveNavClick">归档首页</RouterLink>
+          <RouterLink to="/report" class="hover:text-[var(--skin-text)]">数据报表</RouterLink>
           <RouterLink v-if="authStore.isAdmin" to="/admin" class="hover:text-[var(--skin-text)]">管理编目</RouterLink>
         </div>
       </footer>

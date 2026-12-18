@@ -118,6 +118,9 @@ html[data-skin="sakamichi"] .topnav {
 html[data-skin="sakamichi"] .topnav::-webkit-scrollbar { display: none; }
 html[data-skin="sakamichi"] .nav-item {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   height: 100%;
   padding: 0 14px;
   border: 0;

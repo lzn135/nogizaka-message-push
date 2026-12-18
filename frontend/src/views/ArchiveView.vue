@@ -9,6 +9,7 @@ import ArchiveGlobalSearchModal from "@/components/shared/ArchiveGlobalSearchMod
 import { useArchiveStore } from "@/core/stores/archive";
 import { useAuthStore } from "@/core/stores/auth";
 import { useSkinStore } from "@/core/stores/skin";
+import { archiveSection } from "@/core/utils/archiveNavigation";
 
 const archiveStore = useArchiveStore();
 const authStore = useAuthStore();
@@ -76,7 +77,13 @@ onMounted(async () => {
   }
   await skinStore.setSurface("archive");
   if (!isSakamichiSkin.value) {
-    await archiveStore.loadHome(authStore.user?.username || "anon");
+    const initial = archiveSection(new URLSearchParams(window.location.search).get("section"));
+    if (initial === "letters" && !authStore.loaded) await authStore.fetchMe();
+    if (initial === "home" || (initial === "letters" && !authStore.isAdmin)) {
+      await archiveStore.loadHome(authStore.user?.username || "anon");
+    } else {
+      await archiveStore.loadSection(initial);
+    }
   }
 });
 
